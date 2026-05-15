@@ -1,0 +1,14 @@
+PHÂN TÍCH LOGIC BÀI TẬP 1
+
+1. Vấn đề (Tại sao lỗi?):
+- Mã nguồn cũ sử dụng 'products.toString()'.
+- Trong Java, hàm toString() của List chỉ trả về một chuỗi văn bản mô tả đối tượng (ví dụ: [Product@1a2b3c]), không phải định dạng JSON.
+- Client (Web/Mobile) không thể đọc được chuỗi này vì nó sai cấu trúc dữ liệu mong đợi.
+
+2. Giải pháp:
+- Đổi kiểu trả về của hàm từ 'String' sang 'List<Product>'.
+- Khi dùng @RestController, Spring Boot tích hợp sẵn thư viện Jackson để tự động chuyển đổi danh sách đối tượng sang JSON chuẩn.
+
+3. Cải tiến:
+- Thêm @RequestMapping("/api/v1/products") để quản lý URL chuyên nghiệp.
+- Tách riêng lớp Product (Entity) và ProductController để mã nguồn gọn gàng, dễ bảo trì.
